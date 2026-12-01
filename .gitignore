@@ -45,6 +45,8 @@ htmlcov/
 .nox/
 coverage.xml
 *.cover
+.claude
+.agents
 
 # Linting and type checking
 .mypy_cache/
