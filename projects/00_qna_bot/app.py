@@ -10,7 +10,8 @@ if "messages" not in st.session_state:
     st.session_state.messages = []
     
 # ui
-st.subheader("🤖 Qna Bot")
+st.subheader("🤖 Global Dynamic Solutions LLC - Chatbot")
+st.caption("Ask anything about our company, services, and products.")
 
 for msg in st.session_state.messages:
     st.chat_message(msg.get("role")).markdown(msg.get("content"))
