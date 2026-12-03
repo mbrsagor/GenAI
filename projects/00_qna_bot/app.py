@@ -26,7 +26,7 @@ if query:
     st.session_state.messages.append({"role":"ai", "content":res.content})
     st.chat_message("ai").markdown(res.content)
     
-    
+
 print(st.session_state.messages)
 
 # history = []
