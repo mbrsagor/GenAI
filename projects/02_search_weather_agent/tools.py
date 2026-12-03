@@ -1,11 +1,18 @@
+import os
 from langchain_nimble import NimbleSearchTool
 from langchain.tools import tool
+from dotenv import load_dotenv
+
+load_dotenv()
+
+NIMBLE_API_KEY = os.getenv("NIMBLE_API_KEY")
 
 
 search_tool = NimbleSearchTool(
+    api_key=NIMBLE_API_KEY,
     k = 5,
     deep_search = True,
-    passing_type = "text"
+    parsing_type = "markdown",
 )
 
 
