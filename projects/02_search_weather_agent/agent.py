@@ -35,5 +35,5 @@ while True:
         {"messages": [{"role": "user", "content": query}]}
     )
     
-    answer = response.get("content", "")
+    answer = response["messages"][-1].content
     print(f"AI: {answer}")
