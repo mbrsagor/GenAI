@@ -24,16 +24,16 @@ def get_agent():
     )
 
 
-agent = get_agent()
-while True:
-    query = input("User: ")
-    if query.lower() in ["exit", "quit"]:
-        print("Exiting the agent. Goodbye!")
-        break
+# agent = get_agent()
+# while True:
+#     query = input("User: ")
+#     if query.lower() in ["exit", "quit"]:
+#         print("Exiting the agent. Goodbye!")
+#         break
     
-    response = agent.invoke(
-        {"messages": [{"role": "user", "content": query}]}
-    )
+#     response = agent.invoke(
+#         {"messages": [{"role": "user", "content": query}]}
+#     )
     
-    answer = response["messages"][-1].content
-    print(f"AI: {answer}")
+#     answer = response["messages"][-1].content
+#     print(f"AI: {answer}")
