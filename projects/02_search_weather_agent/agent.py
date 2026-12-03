@@ -26,7 +26,7 @@ def get_agent():
 
 agent = get_agent()
 while True:
-    query = input("Enter your query: ")
+    query = input("User: ")
     if query.lower() in ["exit", "quit"]:
         print("Exiting the agent. Goodbye!")
         break
@@ -36,4 +36,4 @@ while True:
     )
     
     answer = response.get("content", "")
-    print(f"Agent Response: {answer}")
+    print(f"AI: {answer}")
