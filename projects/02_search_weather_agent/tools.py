@@ -1,0 +1,39 @@
+from langchain_nimble import NimbleSearchTool
+from langchain.tools import tool
+
+
+search_tool = NimbleSearchTool(
+    k = 5,
+    deep_search = True,
+    passing_type = "text"
+)
+
+
+@tool
+def google_search(query: str) -> str:
+    
+    """
+    Search anything on google for real time information.
+    Args:
+        query (str): User search query for google search.
+    return - result from google search
+    """
+    
+    resp = search_tool.invoke({"query": query})
+    return resp
+
+
+@tool
+def weather_tool(city: str) -> str:
+    """
+    Search weather information for a given city.
+    Args:
+        city (str): City name to search weather information.
+    return - result from google search for weather information
+    """
+    query = f"Weather in {city}"
+    resp = search_tool.invoke({"query": query})
+    return resp
+
+
+ALL_TOOLS = [google_search, weather_tool]
