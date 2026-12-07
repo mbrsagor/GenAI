@@ -6,3 +6,4 @@ langgraph
 streamlit
 langchain-nimble
 requests
+sqlalchemy
