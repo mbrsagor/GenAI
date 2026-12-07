@@ -64,3 +64,4 @@ coverage.xml
 *.log
 logs/
 streamlit/
+todos.db
