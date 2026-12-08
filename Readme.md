@@ -115,3 +115,5 @@ LangChain/
 - Environment variables are loaded with `python-dotenv`.
 - The agent projects use LangGraph-style agent execution and in-process chat memory.
 - The email agent sends through Gmail SMTP and should be tested carefully before use.
+
+> Source: https://www.youtube.com/watch?v=Ef3u0NSkafc
