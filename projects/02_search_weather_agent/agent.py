@@ -9,6 +9,7 @@ load_dotenv()
 
 MODEL = os.getenv("MODEL")
 
+
 def get_agent():
     """Get Agent with google search and weather search abilities."""
     return create_agent(
@@ -31,10 +32,10 @@ def get_agent():
 #     if query.lower() in ["exit", "quit"]:
 #         print("Exiting the agent. Goodbye!")
 #         break
-    
+
 #     response = agent.invoke(
 #         {"messages": [{"role": "user", "content": query}]}
 #     )
-    
+
 #     answer = response["messages"][-1].content
 #     print(f"AI: {answer}")

@@ -38,18 +38,14 @@ OUTLINE_PROMPT = ChatPromptTemplate.from_template(
 
 DRAFT_PROMPT = ChatPromptTemplate.from_template(
     "Write a blog post from this outline.\n\n"
-    "{outline}\n\n"
-    + HUMAN_STYLE
-    + "\n\n"
+    "{outline}\n\n" + HUMAN_STYLE + "\n\n"
     "Tone: {tone}\n"
     "Output markdown, with the section headings as ###.\n"
     "Make it as long or as short as the topic actually needs."
 )
 
 POLISH_PROMPT = ChatPromptTemplate.from_template(
-    "Improve this blog post without changing what it says.\n\n"
-    + HUMAN_STYLE
-    + "\n\n"
+    "Improve this blog post without changing what it says.\n\n" + HUMAN_STYLE + "\n\n"
     "Also:\n"
     "- add a good # title at the top\n"
     "- keep the markdown\n\n"
@@ -72,15 +68,15 @@ tone = st.selectbox("Tone", ["direct", "normal", "friendly"])
 
 if st.button("Generate", type="primary"):
     with st.spinner("Generating the outline"):
-        outline = outline_chain.invoke({"topic":topic, "tone":tone})
-        
+        outline = outline_chain.invoke({"topic": topic, "tone": tone})
+
     with st.spinner("Generating the Draft"):
-        draft = draft_chain.invoke({"outline": outline, "tone":tone})
-        
+        draft = draft_chain.invoke({"outline": outline, "tone": tone})
+
     with st.spinner("Polishing the draft blog"):
         final = final_chain.invoke({"draft": draft})
-        
+
     st.markdown(final)
-    
+
     with st.expander("Raw Blog", expanded=False):
         st.code(final)

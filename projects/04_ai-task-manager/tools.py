@@ -4,7 +4,9 @@ from database import LocalSession, Todo
 
 
 @tool
-def create_todo(title: str, description: str = "", priority: str = "medium", due_date: str = ""):
+def create_todo(
+    title: str, description: str = "", priority: str = "medium", due_date: str = ""
+):
     """
     Create and save a new todo task.
 
@@ -69,7 +71,14 @@ def list_todos(status: str = "all", priority: str = "all"):
 
 
 @tool
-def update_todos(todo_id: int, title: str, description: str = "", status: str = "", priority: str = "", due_date: str = ""):
+def update_todos(
+    todo_id: int,
+    title: str,
+    description: str = "",
+    status: str = "",
+    priority: str = "",
+    due_date: str = "",
+):
     """
     Update an existing todo by its ID. Only provide the fields you want to change.
 

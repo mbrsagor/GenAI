@@ -10,19 +10,16 @@ NIMBLE_API_KEY = os.getenv("NIMBLE_API_KEY")
 WEATHER_API_KEY = os.getenv("WEATHER_API_KEY")
 
 
-search_tool = NimbleSearchTool(
-    k = 5,
-    deep_search = True,
-    parsing_type="markdown"
-)
+search_tool = NimbleSearchTool(k=5, deep_search=True, parsing_type="markdown")
+
 
 @tool
-def google_search(query:str):
+def google_search(query: str):
     """
     Search anything on google for real time information.
     Args:
         query - user search query for google search
-        
+
     Return - result from google search
     """
     res = search_tool.invoke(query)
@@ -30,18 +27,18 @@ def google_search(query:str):
 
 
 @tool
-def weather_tool(city:str):
+def weather_tool(city: str):
     """
-        Get real time weather details like temperature, humidity and others.
-        Args:
-            city - city name for weather details
-        Return -> Weather data from the api response.
+    Get real time weather details like temperature, humidity and others.
+    Args:
+        city - city name for weather details
+    Return -> Weather data from the api response.
     """
     API_URL = f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={WEATHER_API_KEY}"
     res = requests.get(API_URL)
     if res.status_code == 200:
         return res.json()
-    
+
     return "Unable to find details for this city"
 
 

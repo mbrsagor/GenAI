@@ -7,7 +7,6 @@ from langgraph.checkpoint.memory import InMemorySaver
 
 from tools import ALL_TOOLS
 
-
 load_dotenv()
 
 MODEL = os.getenv("MODEL")
@@ -35,12 +34,11 @@ Rules:
 """
 
 
-
 def get_agent():
     "Get Agent that send email to any email address"
     return create_agent(
         model=ChatGroq(model=MODEL),
         tools=ALL_TOOLS,
         system_prompt=SYSTEM_PROMPT,
-        checkpointer=InMemorySaver()
+        checkpointer=InMemorySaver(),
     )
